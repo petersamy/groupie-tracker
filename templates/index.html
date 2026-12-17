@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Groupie Tracker</h1>
+        <p>Explore your favorite artists</p>
+    </header>
+
+    <form action="/" method="GET" class="search-form">
+
+        <input
+            type="search"
+            name="q"
+            value="{{.Query}}"
+            placeholder="Search by artist name..."
+            aria-label="Search artists">
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+        {{if .Query}}
+            <a href="/" class="clear-btn">Clear</a>
+        {{end}}
+
+    </form>
+
+    <p class="results-count">
+        {{.Count}} artists found
+    </p>
+
+    <main class="artists">
+
+        {{range .Artists}}
+
+        <div class="card">
+
+            <img src="{{.Image}}" alt="{{.Name}}" loading="lazy">
+
+            <h2>{{.Name}}</h2>
+
+            <p>Founded: {{.CreationDate}}</p>
+
+            <p>First Album: {{.FirstAlbum}}</p>
+
+            <a href="/artist?id={{.ID}}" class="details-btn">
+                View Details
+            </a>
+
+        </div>
+
+        {{else}}
+
+        <div class="no-results">
+            <h2>No artists found</h2>
+            <p>Try searching with another name or date.</p>
+            <a href="/" class="details-btn">Show All Artists</a>
+        </div>
+
+        {{end}}
+
+    </main>
+
+    <footer>
+        <p>Groupie Tracker</p>
+    </footer>
+
+</body>
+</html>

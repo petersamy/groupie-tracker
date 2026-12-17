@@ -1,0 +1,339 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #121212;
+    color: white;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+.site-header {
+    margin: 30px auto;
+}
+
+.site-header h1 {
+    color: #1db954;
+    font-size: clamp(32px, 6vw, 48px);
+    margin-bottom: 10px;
+}
+
+.site-header p {
+    color: #b0b0b0;
+    font-size: 18px;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 750px;
+    margin: 30px auto 15px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 180px;
+    width: 100%;
+    background: #242424;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 14px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-form input:focus {
+    border-color: #1db954;
+}
+
+.search-form input::placeholder {
+    color: #999;
+}
+
+.search-btn,
+.clear-btn,
+.details-btn {
+    display: inline-block;
+    background: #1db954;
+    color: #121212;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-btn:hover,
+.details-btn:hover {
+    background: #1ed760;
+}
+
+.clear-btn {
+    background: #333;
+    color: white;
+}
+
+.clear-btn:hover {
+    background: #444;
+}
+
+.results-count {
+    color: #b0b0b0;
+    margin: 15px 0;
+}
+
+.artists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.card {
+    background-color: #242424;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.card img {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card h2 {
+    color: #1db954;
+}
+
+.card p {
+    margin: 8px 0;
+}
+
+.card:hover {
+    background-color: #333333;
+    transform: translateY(-4px);
+}
+
+.card .details-btn {
+    margin-top: auto;
+}
+
+.details-btn {
+    margin-top: 10px;
+}
+
+.artist-details {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #242424;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.artist-image {
+    width: 250px;
+    max-width: 100%;
+    border-radius: 12px;
+}
+
+.artist-details h1 {
+    font-size: clamp(26px, 5vw, 36px);
+}
+
+.artist-details h2 {
+    color: #1db954;
+    margin-top: 35px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 15px;
+    border: 1px solid #444;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #1db954;
+    color: #121212;
+}
+
+td p {
+    margin: 6px 0;
+}
+
+tbody tr:hover {
+    background: #333;
+}
+
+.concert-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.concert-list p {
+    background-color: #292929;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    background: #242424;
+    padding: 40px 20px;
+    border-radius: 12px;
+}
+
+.no-results h2 {
+    color: #1db954;
+}
+
+.error-container {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.error-code {
+    font-size: clamp(80px, 15vw, 120px);
+    color: #22c55e;
+    margin: 0;
+}
+
+.error-container h2 {
+    font-size: clamp(24px, 5vw, 32px);
+    margin: 15px 0;
+}
+
+.error-container p {
+    font-size: 18px;
+    color: #b0b0b0;
+    margin-bottom: 30px;
+}
+
+.error-container .details-btn {
+    padding: 12px 25px;
+}
+
+footer {
+    color: #999;
+    border-top: 1px solid #333;
+    margin: 40px auto 0;
+    padding: 20px;
+    max-width: 1200px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #1db954;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .artists {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .card p {
+        font-size: 13px;
+    }
+
+    .details-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .artist-details {
+        padding: 15px;
+    }
+
+    .artist-image {
+        width: 200px;
+    }
+
+    .search-form input {
+        flex-basis: 100%;
+    }
+
+    .search-btn,
+    .clear-btn {
+        flex: 1;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .artists {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .details-btn,
+    .search-btn,
+    .clear-btn {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}

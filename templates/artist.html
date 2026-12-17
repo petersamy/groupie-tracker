@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Artist.Name}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <a href="/" class="details-btn">Back to Artists</a>
+
+    <main class="artist-details">
+
+        <img class="artist-image"
+             src="{{.Artist.Image}}"
+             alt="{{.Artist.Name}}">
+
+        <h1>{{.Artist.Name}}</h1>
+
+        <p>Founded: {{.Artist.CreationDate}}</p>
+
+        <p>First Album: {{.Artist.FirstAlbum}}</p>
+
+        <h2>Members</h2>
+
+        <div class="concert-list">
+
+            {{range .Artist.Members}}
+                <p>{{.}}</p>
+            {{else}}
+                <p>No members available.</p>
+            {{end}}
+
+        </div>
+
+        <h2>Concert Locations</h2>
+
+        <div class="concert-list">
+
+            {{range .Location.Locations}}
+                <p>{{formatLocation .}}</p>
+            {{else}}
+                <p>No locations available.</p>
+            {{end}}
+
+        </div>
+
+        <h2>Concert Dates</h2>
+
+        <div class="concert-list">
+
+            {{range .Date.Dates}}
+                <p>{{formatDate .}}</p>
+            {{else}}
+                <p>No concert dates available.</p>
+            {{end}}
+
+        </div>
+
+        <h2>Concert Locations &amp; Dates</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Location</th>
+                        <th>Concert Dates</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {{range $location, $dates := .Relation.DatesLocations}}
+
+                    <tr>
+                        <td>{{formatLocation $location}}</td>
+
+                        <td>
+                            {{range $dates}}
+                                <p>{{formatDate .}}</p>
+                            {{end}}
+                        </td>
+                    </tr>
+
+                    {{else}}
+
+                    <tr>
+                        <td colspan="2">
+                            No concert information available.
+                        </td>
+                    </tr>
+
+                    {{end}}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Groupie Tracker</p>
+    </footer>
+
+</body>
+</html>
